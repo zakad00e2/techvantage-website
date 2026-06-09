@@ -10,6 +10,8 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
+import ScrollToTop from '@/components/layout/ScrollToTop';
+import { MotionProvider } from '@/components/motion';
 import { siteConfig } from '@/config/site';
 import { generateOrganizationSchema, generateWebsiteSchema } from '@/lib/structured-data';
 import type { Metadata } from 'next';
@@ -30,8 +32,8 @@ export function generateStaticParams() {
  * Dynamic metadata per locale.
  */
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
-  const { locale } = await params;
-  const loc = locale as 'en' | 'ar';
+  await params;
+  const loc = 'ar';
   return {
     title: {
       default: `${siteConfig.name[loc]} — ${siteConfig.description[loc]}`,
@@ -45,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       description: siteConfig.description[loc],
       url: siteConfig.url,
       siteName: siteConfig.name[loc],
-      locale: locale === 'ar' ? 'ar_SA' : 'en_US',
+      locale: 'ar_SA',
       type: 'website',
     },
     twitter: {
@@ -65,9 +67,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       },
     },
     alternates: {
-      canonical: `${siteConfig.url}/${locale}`,
+      canonical: `${siteConfig.url}/ar`,
       languages: {
-        en: `${siteConfig.url}/en`,
         ar: `${siteConfig.url}/ar`,
       },
     },
@@ -78,12 +79,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   const { locale } = await params;
 
   // Validate locale
-  if (!routing.locales.includes(locale as any)) {
+  if (locale !== routing.defaultLocale) {
     notFound();
   }
 
   const messages = await getMessages();
-  const dir = locale === 'ar' ? 'rtl' : 'ltr';
+  const dir = 'rtl';
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning>
@@ -107,11 +108,14 @@ export default async function LocaleLayout({ children, params }: Props) {
       </head>
       <body className="antialiased min-h-screen flex flex-col">
         <NextIntlClientProvider messages={messages}>
-          <Header />
-          <main className="flex-1 pt-16 md:pt-20">
-            {children}
-          </main>
-          <Footer />
+          <MotionProvider>
+            <ScrollToTop />
+            <Header />
+            <main className="flex-1 pt-16 md:pt-20">
+              {children}
+            </main>
+            <Footer />
+          </MotionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -5,6 +5,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { cinematicEase } from '@/components/motion';
 
 interface AccordionItem {
   id: string;
@@ -63,13 +65,19 @@ export default function Accordion({
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            <div
-              className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                isOpen ? 'max-h-96 pb-5' : 'max-h-0'
-              }`}
-            >
-              <p className="text-neutral-600 leading-relaxed px-1">{item.content}</p>
-            </div>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28, ease: cinematicEase }}
+                  className="overflow-hidden"
+                >
+                  <p className="text-neutral-600 leading-relaxed px-1 pb-5">{item.content}</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         );
       })}

@@ -6,12 +6,12 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
+import { AnimatePresence, motion } from 'motion/react';
 import { Link } from '@/i18n/navigation';
-import Image from 'next/image';
-import LanguageSwitcher from './LanguageSwitcher';
 import { siteConfig, type Locale } from '@/config/site';
 import { getServices } from '@/content/services';
 import { Icon } from '@/components/ui';
+import { cinematicEase } from '@/components/motion';
 
 export default function Header() {
   const t = useTranslations('nav');
@@ -28,18 +28,11 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-    setServicesOpen(false);
-  }, []);
-
   const navLinks = [
     { href: '/', label: t('home') },
     { href: '/services', label: t('services'), hasMega: true },
     { href: '/legal', label: t('legalSolutions') },
     { href: '/blog', label: t('blog') },
-    { href: '/about', label: t('about') },
     { href: '/contact', label: t('contact') },
   ];
 
@@ -92,36 +85,43 @@ export default function Header() {
                 </Link>
 
                 {/* Mega Menu for Services */}
-                {link.hasMega && servicesOpen && (
-                  <div className="absolute top-full start-1/2 -translate-x-1/2 rtl:translate-x-1/2 pt-2 w-[700px] z-50">
-                    <div className="bg-white rounded-2xl shadow-2xl border border-neutral-100 p-6 grid grid-cols-2 gap-4">
-                      {services.map((service) => (
-                        <Link
-                          key={service.slug}
-                          href={`/services/${service.slug}`}
-                          className="flex items-start gap-3 p-3 rounded-xl hover:bg-primary-50 transition-colors group"
-                        >
-                          <Icon name={service.icon} size={24} className="text-primary-600 flex-shrink-0 mt-0.5" />
-                          <div>
-                            <p className="font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors">
-                              {service.title[locale]}
-                            </p>
-                            <p className="text-sm text-neutral-500 line-clamp-2 mt-0.5">
-                              {service.shortDescription[locale]}
-                            </p>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <AnimatePresence>
+                  {link.hasMega && servicesOpen && (
+                    <motion.div
+                      className="absolute top-full start-1/2 -translate-x-1/2 rtl:translate-x-1/2 pt-2 w-[700px] z-50"
+                      initial={{ opacity: 0, y: 12, scale: 0.98 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.98 }}
+                      transition={{ duration: 0.22, ease: cinematicEase }}
+                    >
+                      <div className="bg-white rounded-2xl shadow-2xl border border-neutral-100 p-6 grid grid-cols-2 gap-4">
+                        {services.map((service) => (
+                          <Link
+                            key={service.slug}
+                            href={`/services/${service.slug}`}
+                            className="flex items-start gap-3 p-3 rounded-xl hover:bg-primary-50 transition-colors group"
+                          >
+                            <Icon name={service.icon} size={24} className="text-primary-600 flex-shrink-0 mt-0.5" />
+                            <div>
+                              <p className="font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors">
+                                {service.title[locale]}
+                              </p>
+                              <p className="text-sm text-neutral-500 line-clamp-2 mt-0.5">
+                                {service.shortDescription[locale]}
+                              </p>
+                            </div>
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ))}
           </nav>
 
           {/* Right Actions */}
           <div className="hidden lg:flex items-center gap-3">
-            <LanguageSwitcher label={t('language')} />
             <Link
               href="/contact"
               className="inline-flex items-center px-5 py-2.5 bg-primary-600 text-white text-sm font-semibold rounded-xl hover:bg-primary-700 transition-colors shadow-md hover:shadow-lg"
@@ -148,32 +148,39 @@ export default function Header() {
       </div>
 
       {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-neutral-100 shadow-lg">
-          <div className="px-4 py-4 space-y-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="block px-4 py-3 text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="pt-4 mt-4 border-t border-neutral-100 flex items-center gap-3">
-              <LanguageSwitcher label={t('language')} />
-              <Link
-                href="/contact"
-                className="flex-1 text-center px-5 py-2.5 bg-primary-600 text-white text-sm font-semibold rounded-xl hover:bg-primary-700 transition-colors"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {t('getStarted')}
-              </Link>
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            className="lg:hidden bg-white border-t border-neutral-100 shadow-lg overflow-hidden"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: cinematicEase }}
+          >
+            <div className="px-4 py-4 space-y-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="block px-4 py-3 text-base font-medium text-neutral-700 hover:text-primary-600 hover:bg-primary-50 rounded-xl transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <div className="pt-4 mt-4 border-t border-neutral-100">
+                <Link
+                  href="/contact"
+                  className="block text-center px-5 py-2.5 bg-primary-600 text-white text-sm font-semibold rounded-xl hover:bg-primary-700 transition-colors"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {t('getStarted')}
+                </Link>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

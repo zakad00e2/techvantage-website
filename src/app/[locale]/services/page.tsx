@@ -5,7 +5,8 @@
 import React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Section, SectionHeader, Card, Button, Icon } from '@/components/ui';
+import { Section, Card, Button, Icon } from '@/components/ui';
+import { Reveal, Stagger, TextReveal } from '@/components/motion';
 import { getServices } from '@/content/services';
 import type { Locale } from '@/config/site';
 import type { Metadata } from 'next';
@@ -23,18 +24,20 @@ export default function ServicesPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold">{t('title')}</h1>
-          <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
+          <TextReveal as="h1" text={t('title')} className="text-4xl md:text-5xl lg:text-6xl font-extrabold" />
+          <Reveal delay={0.12} intensity="bold">
+            <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
+              {t('subtitle')}
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* Services Grid */}
       <Section background="white" padding="lg">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
             <Link key={service.slug} href={`/services/${service.slug}`}>
               <Card hover padding="lg" className="h-full group">
@@ -64,12 +67,12 @@ export default function ServicesPage() {
               </Card>
             </Link>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
       {/* CTA */}
       <Section background="gradient" padding="md">
-        <div className="text-center max-w-3xl mx-auto">
+        <Reveal className="text-center max-w-3xl mx-auto" intensity="bold">
           <h2 className="text-3xl md:text-4xl font-bold text-white">{t('ctaTitle')}</h2>
           <p className="mt-4 text-lg text-white/80">{t('ctaSubtitle')}</p>
           <div className="mt-8">
@@ -77,7 +80,7 @@ export default function ServicesPage() {
               <Button variant="white" size="lg">{t('ctaCta')}</Button>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </Section>
     </>
   );

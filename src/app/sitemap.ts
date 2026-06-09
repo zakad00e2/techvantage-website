@@ -9,9 +9,9 @@ import { siteConfig } from '@/config/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url;
-  const locales = ['en', 'ar'];
+  const locales = ['ar'];
 
-  const staticRoutes = ['', '/services', '/legal', '/legal/product', '/blog', '/about', '/contact', '/privacy'];
+  const staticRoutes = ['', '/services', '/legal', '/legal/product', '/blog', '/contact', '/privacy'];
 
   const staticPages = locales.flatMap((locale) =>
     staticRoutes.map((route) => ({
@@ -21,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: route === '' ? 1 : 0.8,
       alternates: {
         languages: {
-          en: `${baseUrl}/en${route}`,
           ar: `${baseUrl}/ar${route}`,
         },
       },
@@ -36,7 +35,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
       alternates: {
         languages: {
-          en: `${baseUrl}/en/services/${service.slug}`,
           ar: `${baseUrl}/ar/services/${service.slug}`,
         },
       },
@@ -51,7 +49,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
       alternates: {
         languages: {
-          en: `${baseUrl}/en/blog/${article.slug}`,
           ar: `${baseUrl}/ar/blog/${article.slug}`,
         },
       },

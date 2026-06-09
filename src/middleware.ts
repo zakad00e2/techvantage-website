@@ -1,12 +1,25 @@
 import createMiddleware from 'next-intl/middleware';
+import { NextRequest, NextResponse } from 'next/server';
 import { routing } from './i18n/routing';
 
 /**
- * i18n middleware — handles locale detection, redirects, and cookie-based persistence.
+ * i18n middleware: keeps the public site on Arabic routes.
  */
-export default createMiddleware(routing);
+const intlMiddleware = createMiddleware(routing);
+
+export default function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname === '/en' || pathname.startsWith('/en/')) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.replace(/^\/en(?=\/|$)/, '/ar');
+    return NextResponse.redirect(url);
+  }
+
+  return intlMiddleware(request);
+}
 
 export const config = {
   // Match all pathnames except for API routes, _next, static files, etc.
-  matcher: ['/', '/(ar|en)/:path*'],
+  matcher: ['/', '/ar/:path*', '/en/:path*'],
 };

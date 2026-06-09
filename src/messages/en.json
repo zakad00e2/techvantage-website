@@ -4,7 +4,6 @@
     "services": "Services",
     "legalSolutions": "Legal Solutions",
     "blog": "Blog",
-    "about": "About",
     "contact": "Contact",
     "getStarted": "Get Started",
     "learnMore": "Learn More",
@@ -19,8 +18,6 @@
     "heroSecondaryCta": "Learn About Legal System",
     "servicesTitle": "Our Services",
     "servicesSubtitle": "Comprehensive digital solutions tailored for modern enterprises",
-    "whyUsTitle": "Why Choose VantageTech?",
-    "whyUsSubtitle": "Trusted by leading organizations across the region",
     "statsClients": "Enterprise Clients",
     "statsProjects": "Projects Delivered",
     "statsUptime": "System Uptime",
@@ -61,8 +58,6 @@
     "comparisonSubtitle": "See why leading firms switch to LegalEdge Pro",
     "faqTitle": "Frequently Asked Questions",
     "faqSubtitle": "Find answers to common questions about LegalEdge Pro",
-    "testimonialsTitle": "Trusted by Legal Professionals",
-    "testimonialsSubtitle": "Hear from firms that transformed their practice",
     "ctaTitle": "Ready to Modernize Your Legal Practice?",
     "ctaSubtitle": "Join 500+ law firms already using LegalEdge Pro",
     "ctaCta": "Start Your Free Trial",
@@ -71,9 +66,7 @@
     "perMonth": "/month",
     "popular": "Most Popular",
     "startTrial": "Start Free Trial",
-    "contactSales": "Contact Sales",
-    "screenshotsTitle": "See It in Action",
-    "screenshotsSubtitle": "A glimpse into the LegalEdge Pro experience"
+    "contactSales": "Contact Sales"
   },
   "blog": {
     "title": "Blog & Insights",
@@ -85,19 +78,6 @@
     "searchPlaceholder": "Search articles...",
     "noResults": "No articles found",
     "backToBlog": "Back to Blog"
-  },
-  "about": {
-    "title": "About VantageTech",
-    "subtitle": "Building the future of enterprise technology since 2018",
-    "missionTitle": "Our Mission",
-    "missionText": "To empower organizations with innovative technology solutions that drive efficiency, growth, and competitive advantage in the digital economy.",
-    "visionTitle": "Our Vision",
-    "visionText": "To be the region's most trusted technology partner, recognized for transforming how businesses operate through intelligent digital solutions.",
-    "valuesTitle": "Our Values",
-    "teamTitle": "Leadership Team",
-    "teamSubtitle": "Meet the experts driving innovation",
-    "timelineTitle": "Our Journey",
-    "timelineSubtitle": "Key milestones in our growth story"
   },
   "contact": {
     "title": "Contact Us",

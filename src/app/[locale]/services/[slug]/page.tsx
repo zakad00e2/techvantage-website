@@ -6,6 +6,7 @@ import React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Section, SectionHeader, Card, Button, Icon } from '@/components/ui';
+import { Reveal, Stagger } from '@/components/motion';
 import { getServices, getServiceBySlug } from '@/content/services';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/config/site';
@@ -16,7 +17,7 @@ import type { Metadata } from 'next';
  */
 export function generateStaticParams() {
   const services = getServices();
-  const locales = ['ar', 'en'];
+  const locales = ['ar'];
   return locales.flatMap((locale) =>
     services.map((service) => ({
       locale,
@@ -64,8 +65,9 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal direction="down" intensity="bold">
           <Link
             href="/services"
             className="inline-flex items-center text-white/70 hover:text-white text-sm mb-6 transition-colors"
@@ -75,6 +77,8 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
             </svg>
             {t('allServices')}
           </Link>
+          </Reveal>
+          <Reveal delay={0.08} intensity="bold">
           <div className="flex items-start gap-6">
             <Icon name={service.icon} size={56} className="text-white/80 hidden md:block" />
             <div>
@@ -84,6 +88,7 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
               </p>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -91,7 +96,7 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
       <Section background="white" padding="lg">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
           {/* Main Content */}
-          <div className="lg:col-span-2">
+          <Reveal className="lg:col-span-2" intensity="subtle">
             <h2 className="text-2xl font-bold text-neutral-900 mb-4">
               {locale === 'ar' ? 'نظرة عامة' : 'Overview'}
             </h2>
@@ -113,10 +118,10 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Sidebar */}
-          <div>
+          <Reveal intensity="subtle" delay={0.08}>
             <Card padding="lg" className="sticky top-28 bg-primary-50 border-primary-200">
               <h3 className="text-lg font-bold text-neutral-900 mb-4">
                 {locale === 'ar' ? 'ابدأ مشروعك' : 'Start Your Project'}
@@ -130,14 +135,14 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
                 <Button fullWidth size="lg">{tn('getStarted')}</Button>
               </Link>
             </Card>
-          </div>
+          </Reveal>
         </div>
       </Section>
 
       {/* Related Services */}
       <Section background="light" padding="md">
         <SectionHeader title={t('relatedServices')} />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {allServices.slice(0, 3).map((s) => (
             <Link key={s.slug} href={`/services/${s.slug}`}>
               <Card hover padding="lg" className="h-full group">
@@ -151,7 +156,7 @@ function ServicePageContent({ service }: { service: NonNullable<ReturnType<typeo
               </Card>
             </Link>
           ))}
-        </div>
+        </Stagger>
       </Section>
     </>
   );

@@ -5,6 +5,7 @@
 import React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Section, Card, Icon } from '@/components/ui';
+import { Reveal, Stagger, TextReveal } from '@/components/motion';
 import { siteConfig, type Locale } from '@/config/site';
 import type { Metadata } from 'next';
 import ContactForm from './ContactForm';
@@ -43,12 +44,14 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold">{t('title')}</h1>
-          <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
+          <TextReveal as="h1" text={t('title')} className="text-4xl md:text-5xl lg:text-6xl font-extrabold" />
+          <Reveal delay={0.12} intensity="bold">
+            <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
+              {t('subtitle')}
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -56,15 +59,15 @@ export default function ContactPage() {
       <Section background="white" padding="lg">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
           {/* Form */}
-          <div className="lg:col-span-3">
+          <Reveal className="lg:col-span-3" intensity="subtle">
             <h2 className="text-2xl font-bold text-neutral-900 mb-6">{t('formTitle')}</h2>
             <ContactForm />
-          </div>
+          </Reveal>
 
           {/* Info Sidebar */}
-          <div className="lg:col-span-2">
+          <Reveal className="lg:col-span-2" intensity="subtle" delay={0.08}>
             <h2 className="text-2xl font-bold text-neutral-900 mb-6">{t('infoTitle')}</h2>
-            <div className="space-y-6">
+            <Stagger className="space-y-6" intensity="subtle">
               {contactInfo.map((info) => (
                 <Card key={info.title} padding="md" className="flex items-start gap-4">
                   <Icon name={info.icon} size={24} className="text-primary-600 flex-shrink-0" />
@@ -74,16 +77,9 @@ export default function ContactPage() {
                   </div>
                 </Card>
               ))}
-            </div>
+            </Stagger>
 
-            {/* Map placeholder */}
-            <div className="mt-8 rounded-2xl bg-neutral-100 border border-neutral-200 h-64 flex items-center justify-center">
-              <div className="text-center text-neutral-500">
-                <Icon name="map" size={40} className="text-neutral-400 mb-2" />
-                <p className="font-medium">{locale === 'ar' ? 'خريطة الموقع' : 'Location Map'}</p>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </Section>
     </>

@@ -5,7 +5,7 @@ import { defineRouting } from 'next-intl/routing';
  * Defines supported locales and default locale.
  */
 export const routing = defineRouting({
-  locales: ['en', 'ar'],
+  locales: ['ar'],
   defaultLocale: 'ar',
   localePrefix: 'always',
 });

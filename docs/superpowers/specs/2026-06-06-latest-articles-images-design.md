@@ -2,21 +2,27 @@
 
 ## Goal
 
-Replace the generic icon placeholders in the home page's latest-articles cards with modern technical illustrations that make each article topic immediately recognizable.
+Replace the generic icon placeholders in the home page's latest-articles cards with realistic internet-sourced photos that make each article topic immediately recognizable.
 
 ## Visual Direction
 
-- Use polished, simplified 3D technical illustrations.
-- Use a consistent blue, cyan, teal, and subtle violet palette that fits the existing site.
-- Keep backgrounds clean and bright enough to integrate with the light articles section.
-- Do not include words, logos, watermarks, or UI text inside the images.
+- Use realistic professional photos from free-to-use internet sources.
+- Prefer a clean corporate/editorial look that fits the existing site.
+- Keep the images bright or balanced enough to integrate with the light articles section.
+- Avoid visible logos, watermarks, or distracting readable text.
 - Keep the main subject near the center so responsive cropping does not hide important details.
 
 ## Article Images
 
-1. `legal-tech.jpg`: A balanced legal scale combined with connected digital nodes, a secure document, and subtle AI circuitry.
-2. `digital-transformation.jpg`: A structured path connecting legacy blocks to a modern cloud and analytics system.
-3. `cloud-security.jpg`: A cloud protected by a translucent shield, surrounded by secure data connections.
+1. `legal-tech.jpg`: A realistic legal/justice desk photo.
+2. `digital-transformation.jpg`: A realistic team-and-laptops technology workspace photo.
+3. `cloud-security.jpg`: A realistic data-center/server-rack photo.
+
+## Sources
+
+- Legal technology: Unsplash photo by Sasun Bughdaryan.
+- Digital transformation: Unsplash photo by Marvin Meyer.
+- Cloud security: Unsplash photo by Taylor Vick.
 
 ## Integration
 

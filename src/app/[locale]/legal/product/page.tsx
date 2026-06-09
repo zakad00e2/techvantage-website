@@ -1,14 +1,14 @@
 /**
  * LegalEdge Pro — Product Landing Page
  * High-conversion SaaS-style landing page with hero, features, benefits,
- * screenshots, pricing, comparison, FAQ, testimonials, and CTA sections.
+ * pricing, comparison, FAQ, and CTA sections.
  */
 import React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Section, SectionHeader, Card, Button, Badge, Icon } from '@/components/ui';
+import { AnimatedCounter, Parallax, Reveal, Stagger } from '@/components/motion';
 import { getPricingPlans } from '@/content/pricing';
-import { getTestimonials } from '@/content/testimonials';
 import { getFAQs } from '@/content/faq';
 import type { Locale } from '@/config/site';
 import type { Metadata } from 'next';
@@ -25,7 +25,6 @@ export default function LegalProductPage() {
   const locale = useLocale() as Locale;
 
   const plans = getPricingPlans();
-  const testimonials = getTestimonials('legal');
   const faqs = getFAQs();
 
   /* Features data */
@@ -122,13 +121,13 @@ export default function LegalProductPage() {
   return (
     <>
       {/* ─── HERO ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white">
-        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white">
+        <Parallax className="absolute inset-0 bg-grid-pattern opacity-10" offset={60} />
         <div className="absolute bottom-0 start-0 w-1/3 h-1/2 bg-gradient-to-tr from-secondary-500/10 to-transparent" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-32 lg:py-40">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <Reveal intensity="bold">
               <Badge variant="secondary" size="md" className="mb-6">
                 <Icon name="scale" size={16} className="inline-block me-1 align-text-bottom" /> {t('productName')}
               </Badge>
@@ -147,10 +146,10 @@ export default function LegalProductPage() {
                 <span>✓ {locale === 'ar' ? 'تجربة مجانية 14 يوم' : '14-day free trial'}</span>
                 <span>✓ {locale === 'ar' ? 'بدون بطاقة ائتمان' : 'No credit card needed'}</span>
               </div>
-            </div>
+            </Reveal>
 
             {/* Product Preview Placeholder */}
-            <div className="relative">
+            <Reveal className="relative" direction="left" intensity="bold" delay={0.12}>
               <div className="bg-white/10 backdrop-blur-sm rounded-2xl border border-white/20 p-4 shadow-2xl">
                 <div className="bg-neutral-900/80 rounded-xl aspect-[4/3] flex items-center justify-center">
                   <div className="text-center p-8">
@@ -172,7 +171,7 @@ export default function LegalProductPage() {
                   <p className="text-neutral-500 text-xs">{locale === 'ar' ? 'مكتب محاماة' : 'Law Firms'}</p>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -180,7 +179,7 @@ export default function LegalProductPage() {
       {/* ─── FEATURES ─── */}
       <Section background="white" padding="lg">
         <SectionHeader title={t('featuresTitle')} subtitle={t('featuresSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {features.map((feature) => (
             <Card key={feature.title} padding="lg" hover>
               <Icon name={feature.icon} size={40} className="text-primary-600 mb-4" />
@@ -188,43 +187,24 @@ export default function LegalProductPage() {
               <p className="mt-2 text-neutral-600">{feature.desc}</p>
             </Card>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
       {/* ─── BENEFITS ─── */}
       <Section background="light" padding="lg">
         <SectionHeader title={t('benefitsTitle')} subtitle={t('benefitsSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {benefits.map((benefit) => (
             <div key={benefit.title} className="text-center">
-              <div className="text-5xl font-extrabold text-primary-600 mb-3">{benefit.stat}</div>
+              <AnimatedCounter
+                value={benefit.stat}
+                className="block text-5xl font-extrabold text-primary-600 mb-3"
+              />
               <h3 className="text-lg font-bold text-neutral-900">{benefit.title}</h3>
               <p className="mt-2 text-neutral-600 text-sm">{benefit.desc}</p>
             </div>
           ))}
-        </div>
-      </Section>
-
-      {/* ─── SCREENSHOTS ─── */}
-      <Section background="white" padding="lg">
-        <SectionHeader title={t('screenshotsTitle')} subtitle={t('screenshotsSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {[
-            { label: locale === 'ar' ? 'لوحة التحكم' : 'Dashboard', icon: 'bar-chart-2' },
-            { label: locale === 'ar' ? 'إدارة القضايا' : 'Case Management', icon: 'clipboard-list' },
-            { label: locale === 'ar' ? 'أتمتة المستندات' : 'Document Builder', icon: 'file-text' },
-            { label: locale === 'ar' ? 'الفوترة' : 'Billing', icon: 'dollar-sign' },
-          ].map((screenshot) => (
-            <div key={screenshot.label} className="group">
-              <div className="bg-neutral-100 rounded-2xl aspect-video flex items-center justify-center border border-neutral-200 group-hover:border-primary-300 transition-colors overflow-hidden">
-                <div className="text-center">
-                  <Icon name={screenshot.icon} size={48} className="text-primary-600 mb-3" />
-                  <p className="text-neutral-500 font-medium">{screenshot.label}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        </Stagger>
       </Section>
 
       {/* ─── PRICING ─── */}
@@ -236,7 +216,7 @@ export default function LegalProductPage() {
       {/* ─── COMPARISON TABLE ─── */}
       <Section background="white" padding="lg">
         <SectionHeader title={t('comparisonTitle')} subtitle={t('comparisonSubtitle')} />
-        <div className="overflow-x-auto">
+        <Reveal className="overflow-x-auto" intensity="subtle">
           <table className="w-full max-w-4xl mx-auto">
             <thead>
               <tr className="border-b-2 border-neutral-200">
@@ -279,37 +259,7 @@ export default function LegalProductPage() {
               ))}
             </tbody>
           </table>
-        </div>
-      </Section>
-
-      {/* ─── TESTIMONIALS ─── */}
-      <Section background="light" padding="lg">
-        <SectionHeader title={t('testimonialsTitle')} subtitle={t('testimonialsSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {testimonials.map((item) => (
-            <Card key={item.id} padding="lg">
-              <div className="flex gap-1 mb-4">
-                {Array.from({ length: item.rating }, (_, i) => (
-                  <svg key={i} className="w-5 h-5 text-secondary-400" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                  </svg>
-                ))}
-              </div>
-              <p className="text-neutral-700 leading-relaxed italic">
-                &ldquo;{item.quote[locale]}&rdquo;
-              </p>
-              <div className="mt-6 pt-4 border-t border-neutral-100 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-bold text-sm">
-                  {item.name.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div>
-                  <p className="font-semibold text-neutral-900 text-sm">{item.name}</p>
-                  <p className="text-neutral-500 text-xs">{item.role[locale]}, {item.company[locale]}</p>
-                </div>
-              </div>
-            </Card>
-          ))}
-        </div>
+        </Reveal>
       </Section>
 
       {/* ─── FAQ ─── */}
@@ -322,7 +272,7 @@ export default function LegalProductPage() {
 
       {/* ─── FINAL CTA ─── */}
       <Section background="gradient" padding="lg">
-        <div className="text-center max-w-3xl mx-auto">
+        <Reveal className="text-center max-w-3xl mx-auto" intensity="bold">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
             {t('ctaTitle')}
           </h2>
@@ -340,7 +290,7 @@ export default function LegalProductPage() {
             <span>✓ {locale === 'ar' ? 'بدون بطاقة ائتمان' : 'No credit card'}</span>
             <span>✓ {locale === 'ar' ? 'إلغاء في أي وقت' : 'Cancel anytime'}</span>
           </div>
-        </div>
+        </Reveal>
       </Section>
     </>
   );

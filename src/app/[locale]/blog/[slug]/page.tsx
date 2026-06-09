@@ -3,9 +3,11 @@
  * Full article view with content, author info, and related posts.
  */
 import React from 'react';
+import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Section, Badge, Card } from '@/components/ui';
+import { Reveal, Stagger } from '@/components/motion';
 import { getArticles, getArticleBySlug } from '@/content/articles';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/config/site';
@@ -16,7 +18,7 @@ import type { Metadata } from 'next';
  */
 export function generateStaticParams() {
   const articles = getArticles();
-  const locales = ['ar', 'en'];
+  const locales = ['ar'];
   return locales.flatMap((locale) => 
     articles.map((article) => ({
       locale,
@@ -46,6 +48,7 @@ export async function generateMetadata({
       description: article.excerpt[loc],
       publishedTime: article.date,
       authors: [article.author],
+      images: [article.coverImage],
     },
   };
 }
@@ -70,8 +73,9 @@ function ArticlePageContent({ article }: { article: NonNullable<ReturnType<typeo
   return (
     <>
       {/* Article Header */}
-      <section className="bg-gradient-to-br from-primary-950 to-primary-800 text-white py-16 md:py-24">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 to-primary-800 text-white py-16 md:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Reveal direction="down" intensity="bold">
           <Link
             href="/blog"
             className="flex items-center text-white/70 hover:text-white text-sm mb-6 transition-colors w-fit"
@@ -81,10 +85,14 @@ function ArticlePageContent({ article }: { article: NonNullable<ReturnType<typeo
             </svg>
             {t('backToBlog')}
           </Link>
+          </Reveal>
+          <Reveal delay={0.08} intensity="bold">
           <Badge variant="secondary" className="mb-4">{article.category[locale]}</Badge>
           <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight">
             {article.title[locale]}
           </h1>
+          </Reveal>
+          <Reveal delay={0.16} intensity="bold">
           <div className="mt-6 flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center text-white font-bold">
               {article.author.split(' ').map(n => n[0]).join('')}
@@ -96,17 +104,18 @@ function ArticlePageContent({ article }: { article: NonNullable<ReturnType<typeo
               </p>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Article Content */}
       <Section background="white" padding="md">
-        <div className="max-w-4xl mx-auto">
+        <Reveal className="max-w-4xl mx-auto" intensity="subtle">
           <div
             className="prose max-w-none"
             dangerouslySetInnerHTML={{ __html: article.content[locale] }}
           />
-        </div>
+        </Reveal>
       </Section>
 
       {/* Related Articles */}
@@ -115,21 +124,32 @@ function ArticlePageContent({ article }: { article: NonNullable<ReturnType<typeo
           <h2 className="text-2xl font-bold text-neutral-900 mb-8 text-center">
             {locale === 'ar' ? 'مقالات ذات صلة' : 'Related Articles'}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {relatedArticles.map((related) => (
               <Link key={related.slug} href={`/blog/${related.slug}`}>
-                <Card hover padding="lg" className="h-full group">
-                  <Badge className="mb-3">{related.category[locale]}</Badge>
-                  <h3 className="text-lg font-bold text-neutral-900 group-hover:text-primary-600 transition-colors">
-                    {related.title[locale]}
-                  </h3>
-                  <p className="mt-2 text-neutral-600 text-sm line-clamp-2">
-                    {related.excerpt[locale]}
-                  </p>
+                <Card hover padding="none" className="h-full group overflow-hidden">
+                  <div className="relative aspect-video overflow-hidden bg-primary-100">
+                    <Image
+                      src={related.coverImage}
+                      alt={related.title[locale]}
+                      fill
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <Badge className="mb-3">{related.category[locale]}</Badge>
+                    <h3 className="text-lg font-bold text-neutral-900 group-hover:text-primary-600 transition-colors">
+                      {related.title[locale]}
+                    </h3>
+                    <p className="mt-2 text-neutral-600 text-sm line-clamp-2">
+                      {related.excerpt[locale]}
+                    </p>
+                  </div>
                 </Card>
               </Link>
             ))}
-          </div>
+          </Stagger>
         </Section>
       )}
     </>

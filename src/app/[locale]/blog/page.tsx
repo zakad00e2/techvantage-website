@@ -3,9 +3,11 @@
  * Lists all articles with categories and search.
  */
 import React from 'react';
+import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { Section, SectionHeader, Card, Badge, Icon } from '@/components/ui';
+import { Section, Card, Badge } from '@/components/ui';
+import { Reveal, Stagger, TextReveal } from '@/components/motion';
 import { getArticles } from '@/content/articles';
 import type { Locale } from '@/config/site';
 import type { Metadata } from 'next';
@@ -22,23 +24,31 @@ export default function BlogPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold">{t('title')}</h1>
-          <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
-            {t('subtitle')}
-          </p>
+          <TextReveal as="h1" text={t('title')} className="text-4xl md:text-5xl lg:text-6xl font-extrabold" />
+          <Reveal delay={0.12} intensity="bold">
+            <p className="mt-4 text-lg md:text-xl text-white/80 max-w-2xl mx-auto">
+              {t('subtitle')}
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* Articles Grid */}
       <Section background="white" padding="lg">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {articles.map((article) => (
             <Link key={article.slug} href={`/blog/${article.slug}`}>
               <Card hover padding="none" className="h-full group overflow-hidden">
-                <div className="h-48 bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center">
-                  <Icon name="file-text" size={56} className="opacity-50 text-primary-600" />
+                <div className="relative aspect-video overflow-hidden bg-primary-100">
+                  <Image
+                    src={article.coverImage}
+                    alt={article.title[locale]}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-2 mb-3">
@@ -66,7 +76,7 @@ export default function BlogPage() {
               </Card>
             </Link>
           ))}
-        </div>
+        </Stagger>
       </Section>
     </>
   );

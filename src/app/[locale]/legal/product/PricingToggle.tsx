@@ -5,6 +5,7 @@
 
 import React, { useState } from 'react';
 import { Card, Button, Badge } from '@/components/ui';
+import { Reveal, Stagger } from '@/components/motion';
 import type { PricingPlan } from '@/content/pricing';
 import type { Locale } from '@/config/site';
 
@@ -28,7 +29,7 @@ export default function PricingToggle({ plans, locale }: PricingToggleProps) {
   return (
     <div>
       {/* Toggle */}
-      <div className="flex items-center justify-center gap-4 mb-12">
+      <Reveal className="flex items-center justify-center gap-4 mb-12" intensity="subtle">
         <span className={`font-medium ${!annual ? 'text-neutral-900' : 'text-neutral-400'}`}>
           {monthlyLabel}
         </span>
@@ -50,10 +51,10 @@ export default function PricingToggle({ plans, locale }: PricingToggleProps) {
         {annual && (
           <Badge variant="success" size="sm">{saveLabel}</Badge>
         )}
-      </div>
+      </Reveal>
 
       {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+      <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto" childClassName="flex">
         {plans.map((plan) => {
           const price = annual ? plan.annualPrice : plan.monthlyPrice;
           const isCustom = price === 0;
@@ -62,7 +63,7 @@ export default function PricingToggle({ plans, locale }: PricingToggleProps) {
             <Card
               key={plan.id}
               padding="lg"
-              className={`relative flex flex-col ${
+              className={`relative flex w-full flex-col ${
                 plan.highlighted
                   ? 'border-2 border-primary-500 shadow-xl scale-105 z-10'
                   : ''
@@ -111,7 +112,7 @@ export default function PricingToggle({ plans, locale }: PricingToggleProps) {
             </Card>
           );
         })}
-      </div>
+      </Stagger>
     </div>
   );
 }

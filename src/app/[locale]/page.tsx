@@ -3,9 +3,11 @@
  * Main landing page with hero, services overview, stats, testimonials, blog, and CTA.
  */
 import React from 'react';
+import Image from 'next/image';
 import { useTranslations, useLocale } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Section, SectionHeader, Card, Button, Badge, Icon } from '@/components/ui';
+import { Parallax, Reveal, Stagger } from '@/components/motion';
 import { getServices } from '@/content/services';
 import { getArticles } from '@/content/articles';
 import { getTestimonials } from '@/content/testimonials';
@@ -23,22 +25,29 @@ export default function HomePage() {
   return (
     <>
       {/* ─── HERO SECTION ─── */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white rtl:bg-gradient-to-bl">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 via-primary-900 to-primary-800 text-white rtl:bg-gradient-to-bl">
         {/* Background Pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-10" />
+        <Parallax className="absolute inset-0 bg-grid-pattern opacity-10" offset={60} />
         <div className="absolute top-0 end-0 w-1/2 h-full bg-gradient-to-l from-secondary-500/10 to-transparent rtl:bg-gradient-to-r" />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 md:py-32 lg:py-40">
           <div className="max-w-4xl">
+            <Reveal direction="down" intensity="bold">
             <Badge variant="secondary" size="md" className="mb-6">
               <Icon name="rocket" size={16} className="inline-block me-1 align-text-bottom" /> {locale === 'ar' ? 'حلول رقمية متكاملة' : 'Enterprise Digital Solutions'}
             </Badge>
+            </Reveal>
+            <Reveal delay={0.08} direction="up" intensity="bold">
             <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight tracking-tight">
               {t('heroTitle')}
             </h1>
+            </Reveal>
+            <Reveal delay={0.12} direction="up" intensity="bold">
             <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed">
               {t('heroSubtitle')}
             </p>
+            </Reveal>
+            <Reveal delay={0.2} direction="up" intensity="bold">
             <div className="mt-10 flex flex-wrap gap-4">
               <Link href="/services">
                 <Button variant="secondary" size="lg">
@@ -51,6 +60,7 @@ export default function HomePage() {
                 </Button>
               </Link>
             </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -58,7 +68,7 @@ export default function HomePage() {
       {/* ─── STATS BAR ─── */}
       <section className="relative -mt-8 z-10">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+          <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6" intensity="bold">
             {[
               { value: '200+', label: t('statsClients') },
               { value: '500+', label: t('statsProjects') },
@@ -77,14 +87,14 @@ export default function HomePage() {
                 </div>
               </div>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       {/* ─── SERVICES SECTION ─── */}
       <Section background="white" padding="lg">
         <SectionHeader title={t('servicesTitle')} subtitle={t('servicesSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
             <Link key={service.slug} href={`/services/${service.slug}`}>
               <Card hover padding="lg" className="h-full group">
@@ -104,70 +114,13 @@ export default function HomePage() {
               </Card>
             </Link>
           ))}
-        </div>
-      </Section>
-
-      {/* ─── WHY US SECTION ─── */}
-      <Section background="light" padding="lg">
-        <SectionHeader title={t('whyUsTitle')} subtitle={t('whyUsSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {[
-            {
-              icon: 'trophy',
-              title: locale === 'ar' ? 'خبرة مثبتة' : 'Proven Expertise',
-              desc: locale === 'ar'
-                ? 'أكثر من 8 سنوات من الخبرة في تقديم حلول تقنية على مستوى المؤسسات عبر صناعات متعددة.'
-                : '8+ years delivering enterprise-grade technology solutions across multiple industries.',
-            },
-            {
-              icon: 'wrench',
-              title: locale === 'ar' ? 'حلول مخصصة' : 'Tailored Solutions',
-              desc: locale === 'ar'
-                ? 'كل حل مصمم وفقاً لاحتياجات عملك الفريدة، وليس حزماً جاهزة.'
-                : 'Every solution is custom-built for your unique business needs, not off-the-shelf packages.',
-            },
-            {
-              icon: 'handshake',
-              title: locale === 'ar' ? 'دعم مستمر' : 'Ongoing Support',
-              desc: locale === 'ar'
-                ? 'شراكة طويلة الأمد مع دعم مخصص ومراقبة استباقية وتحسين مستمر.'
-                : 'Long-term partnership with dedicated support, proactive monitoring, and continuous improvement.',
-            },
-            {
-              icon: 'shield',
-              title: locale === 'ar' ? 'الأمان أولاً' : 'Security First',
-              desc: locale === 'ar'
-                ? 'أمان وامتثال على مستوى المؤسسات مدمج في كل حل نقدمه.'
-                : 'Enterprise-grade security and compliance built into every solution we deliver.',
-            },
-            {
-              icon: 'zap',
-              title: locale === 'ar' ? 'تسليم سريع' : 'Fast Delivery',
-              desc: locale === 'ar'
-                ? 'منهجيات رشيقة تضمن التسليم في الوقت المحدد دون المساومة على الجودة.'
-                : 'Agile methodologies ensure on-time delivery without compromising on quality.',
-            },
-            {
-              icon: 'trending-up',
-              title: locale === 'ar' ? 'نتائج قابلة للقياس' : 'Measurable Results',
-              desc: locale === 'ar'
-                ? 'تقنية مدعومة بالبيانات وعائد استثمار قابل للقياس مع تقارير شفافة.'
-                : 'Data-driven approach with measurable ROI and transparent reporting.',
-            },
-          ].map((item) => (
-            <Card key={item.title} padding="lg" className="text-center">
-              <Icon name={item.icon} size={40} className="text-primary-600 mb-4 mx-auto" />
-              <h3 className="text-lg font-bold text-neutral-900">{item.title}</h3>
-              <p className="mt-2 text-neutral-600">{item.desc}</p>
-            </Card>
-          ))}
-        </div>
+        </Stagger>
       </Section>
 
       {/* ─── TESTIMONIALS SECTION ─── */}
       <Section background="white" padding="lg">
         <SectionHeader title={t('testimonialsTitle')} subtitle={t('testimonialsSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {testimonials.slice(0, 3).map((item) => (
             <Card key={item.id} padding="lg" className="flex flex-col">
               {/* Stars */}
@@ -194,18 +147,24 @@ export default function HomePage() {
               </div>
             </Card>
           ))}
-        </div>
+        </Stagger>
       </Section>
 
       {/* ─── FEATURED BLOG SECTION ─── */}
       <Section background="light" padding="lg">
         <SectionHeader title={t('featuredBlogTitle')} subtitle={t('featuredBlogSubtitle')} />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {articles.map((article) => (
             <Link key={article.slug} href={`/blog/${article.slug}`}>
               <Card hover padding="none" className="h-full group overflow-hidden">
-                <div className="h-48 bg-gradient-to-br from-primary-100 to-primary-200 flex items-center justify-center">
-                  <Icon name="file-text" size={56} className="opacity-50 text-primary-600" />
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-primary-100 to-primary-200">
+                  <Image
+                    src={article.coverImage}
+                    alt={article.title[locale]}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
                 </div>
                 <div className="p-6">
                   <Badge>{article.category[locale]}</Badge>
@@ -224,7 +183,7 @@ export default function HomePage() {
               </Card>
             </Link>
           ))}
-        </div>
+        </Stagger>
         <div className="mt-12 text-center">
           <Link href="/blog">
             <Button variant="outline">{tn('viewAll')}</Button>
@@ -234,7 +193,7 @@ export default function HomePage() {
 
       {/* ─── CTA SECTION ─── */}
       <Section background="gradient" padding="lg">
-        <div className="text-center max-w-3xl mx-auto">
+        <Reveal className="text-center max-w-3xl mx-auto" intensity="bold">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white">
             {t('ctaTitle')}
           </h2>
@@ -248,7 +207,7 @@ export default function HomePage() {
               </Button>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </Section>
     </>
   );

@@ -3,6 +3,7 @@
  * Standardized content section with consistent spacing and backgrounds.
  */
 import React from 'react';
+import { Reveal } from '@/components/motion';
 
 interface SectionProps {
   children: React.ReactNode;
@@ -10,6 +11,7 @@ interface SectionProps {
   background?: 'white' | 'light' | 'dark' | 'primary' | 'gradient';
   padding?: 'sm' | 'md' | 'lg' | 'xl';
   id?: string;
+  reveal?: boolean;
 }
 
 const bgStyles: Record<string, string> = {
@@ -33,13 +35,24 @@ export default function Section({
   background = 'white',
   padding = 'md',
   id,
+  reveal = false,
 }: SectionProps) {
-  return (
+  const content = (
     <section id={id} className={`${bgStyles[background]} ${paddingStyles[padding]} ${className}`}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {children}
       </div>
     </section>
+  );
+
+  if (!reveal) {
+    return content;
+  }
+
+  return (
+    <Reveal as="div" direction="up" intensity="subtle">
+      {content}
+    </Reveal>
   );
 }
 

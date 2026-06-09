@@ -5,6 +5,7 @@
 import React from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { Section } from '@/components/ui';
+import { Reveal, Stagger, TextReveal } from '@/components/motion';
 import type { Locale } from '@/config/site';
 import type { Metadata } from 'next';
 
@@ -41,25 +42,27 @@ export default function PrivacyPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-24">
+      <section className="cinematic-hero relative overflow-hidden bg-gradient-to-br from-primary-950 to-primary-800 text-white py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold">{t('title')}</h1>
-          <p className="mt-4 text-white/60">
-            {t('lastUpdated')}: February 1, 2026
-          </p>
+          <TextReveal as="h1" text={t('title')} className="text-4xl md:text-5xl font-extrabold" />
+          <Reveal delay={0.12} intensity="bold">
+            <p className="mt-4 text-white/60">
+              {t('lastUpdated')}: February 1, 2026
+            </p>
+          </Reveal>
         </div>
       </section>
 
       {/* Content */}
       <Section background="white" padding="lg">
-        <div className="max-w-4xl mx-auto prose">
+        <Stagger className="max-w-4xl mx-auto prose" intensity="subtle">
           {sections.map((section, i) => (
             <div key={i} className="mb-10">
               <h2>{section.title}</h2>
               <p>{section.content}</p>
             </div>
           ))}
-        </div>
+        </Stagger>
       </Section>
     </>
   );

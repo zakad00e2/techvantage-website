@@ -34,5 +34,5 @@ export const siteConfig = {
 } as const;
 
 export type Locale = 'en' | 'ar';
-export const locales: Locale[] = ['en', 'ar'];
+export const locales: Locale[] = ['ar'];
 export const defaultLocale: Locale = 'ar';

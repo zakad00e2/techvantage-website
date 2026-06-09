@@ -11,11 +11,11 @@ export function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: siteConfig.name.en,
-    alternateName: siteConfig.name.ar,
+    name: siteConfig.name.ar,
+    alternateName: siteConfig.name.en,
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/logo.png`,
-    description: siteConfig.description.en,
+    description: siteConfig.description.ar,
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'King Fahd Road',
@@ -27,7 +27,7 @@ export function generateOrganizationSchema() {
       telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
       contactType: 'customer service',
-      availableLanguage: ['English', 'Arabic'],
+      availableLanguage: ['Arabic'],
     },
     sameAs: [
       siteConfig.social.twitter,
@@ -49,7 +49,7 @@ export function generateProductSchema() {
     operatingSystem: 'Web',
     description:
       'All-in-one legal office management system for case management, document automation, billing, and client communication.',
-    url: `${siteConfig.url}/en/legal/product`,
+    url: `${siteConfig.url}/ar/legal/product`,
     offers: [
       {
         '@type': 'Offer',
@@ -84,7 +84,7 @@ export function generateProductSchema() {
     },
     provider: {
       '@type': 'Organization',
-      name: siteConfig.name.en,
+      name: siteConfig.name.ar,
     },
   };
 }
@@ -114,7 +114,7 @@ export function generateArticleSchema(article: {
     },
     publisher: {
       '@type': 'Organization',
-      name: siteConfig.name.en,
+      name: siteConfig.name.ar,
       logo: {
         '@type': 'ImageObject',
         url: `${siteConfig.url}/images/logo.png`,
@@ -135,13 +135,13 @@ export function generateWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: siteConfig.name.en,
-    alternateName: siteConfig.name.ar,
+    name: siteConfig.name.ar,
+    alternateName: siteConfig.name.en,
     url: siteConfig.url,
-    inLanguage: ['en', 'ar'],
+    inLanguage: ['ar'],
     potentialAction: {
       '@type': 'SearchAction',
-      target: `${siteConfig.url}/en/blog?q={search_term_string}`,
+      target: `${siteConfig.url}/ar/blog?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };
